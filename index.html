@@ -11,7 +11,7 @@ main{max-width:1100px;margin:24px auto;padding:0 16px;display:grid;grid-template
 .panel{background:linear-gradient(145deg,#141e29,#0d141c);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}.panel h2{font-size:15px;letter-spacing:2px;margin:0 0 15px;color:var(--cyan)}
 label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}input,select{width:100%;background:#080e14;color:#fff;border:1px solid #344655;border-radius:8px;padding:12px;font-size:14px;outline:none}input:focus,select:focus{border-color:var(--cyan)}
 .parts{display:grid;gap:10px;margin-top:14px}.part{display:grid;grid-template-columns:82px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px;background:#0b1219}.thumb{width:78px;height:78px;display:grid;place-items:center;background:#111d28;border-radius:7px;overflow:hidden}.thumb img{max-width:100%;max-height:100%;object-fit:contain}.part strong{display:block;font-size:14px}.part small{color:var(--muted);font-size:11px}.part button,.action{border:1px solid #405365;border-radius:7px;background:#172432;color:#fff;padding:9px 12px;font-weight:bold;cursor:pointer}.part button:hover,.action:hover{border-color:var(--cyan)}
-.preview{background:linear-gradient(145deg,#111c27,#080d13);border:1px solid #334453;border-radius:12px;padding:18px;position:relative;overflow:hidden}.preview:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 18px,#ffffff05 19px 20px);pointer-events:none}.preview>*{position:relative}.preview-head{display:flex;justify-content:space-between;align-items:start;border-bottom:1px solid #344554;padding-bottom:12px}.preview-head b{font-size:18px;letter-spacing:2px}.preview-head span{color:var(--red);font-size:10px;letter-spacing:2px}.combo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:20px 0}.slot{background:#0b131c;border:1px solid #263949;border-radius:8px;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px}.slot img{width:100%;height:105px;object-fit:contain}.slot small{color:var(--cyan);font-size:10px;letter-spacing:1px}.slot b{font-size:11px;text-align:center;margin-top:5px}.meta{display:flex;justify-content:space-between;border-top:1px solid #344554;padding-top:12px;font-size:12px}.meta span{color:var(--muted)}.watermark{margin-top:18px;color:#71808c;font-size:9px;letter-spacing:3px;text-align:right}
+.preview{background:linear-gradient(145deg,#111c27,#080d13);border:1px solid #334453;border-radius:12px;padding:18px;position:relative;overflow:hidden}.preview:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 18px,#ffffff05 19px 20px);pointer-events:none}.preview>*{position:relative}.preview-head{display:flex;justify-content:space-between;align-items:start;border-bottom:1px solid #344554;padding-bottom:12px}.preview-head b{font-size:18px;letter-spacing:2px}.preview-head span{color:var(--red);font-size:10px;letter-spacing:2px}.combo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:20px 0}.slot{background:#0b131c;border:1px solid #263949;border-radius:8px;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px}.slot img{width:100%;height:105px;object-fit:contain}.slot small{color:var(--cyan);font-size:10px;letter-spacing:1px}.slot b{font-size:11px;text-align:center;margin-top:5px}.meta{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #344554;padding-top:12px;font-size:12px}.playerbox{display:flex;align-items:center;gap:10px}.avatar{width:58px;height:58px;border-radius:50%;border:2px solid var(--cyan);object-fit:cover;background:#101923}.uploadhint{font-size:11px;color:var(--muted);margin-top:6px}.meta span{color:var(--muted)}.watermark{margin-top:18px;color:#71808c;font-size:9px;letter-spacing:3px;text-align:right}
 .actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.primary{background:var(--red);border-color:var(--red)}.status{font-size:11px;color:var(--muted);margin-top:10px;min-height:16px}
 .modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:14px;z-index:5}.modal.open{display:flex}.dialog{width:min(760px,100%);max-height:90vh;overflow:auto;background:#101923;border:1px solid #435565;border-radius:14px;padding:16px}.dialogtop{display:flex;justify-content:space-between;align-items:center;gap:10px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px;margin-top:14px}.item{background:#0a1118;border:1px solid #293b49;border-radius:8px;padding:8px;cursor:pointer;text-align:center;min-width:0}.item:hover{border-color:var(--cyan)}.item img{width:100%;height:95px;object-fit:contain}.item div{font-size:11px;overflow-wrap:anywhere;margin-top:4px}.close{background:transparent;color:#fff;border:1px solid #445;padding:7px 10px;border-radius:7px}
 footer{text-align:center;color:#61717e;font-size:10px;padding:18px}
@@ -21,8 +21,8 @@ footer{text-align:center;color:#61717e;font-size:10px;padding:18px}
 <header><div class="tag">ABNORMAL BEYBLADE RESEARCH CENTER</div><h1>陀螺配置圖生成器</h1><p>BUILD YOUR COMBO. DEFINE YOUR STYLE.</p></header>
 <main>
 <section class="panel"><h2>01 / 配置設定</h2>
-<label>配置名稱</label><input id="comboName" placeholder="例：攻擊型配置">
 <label>選手名稱</label><input id="playerName" placeholder="輸入選手名稱">
+<label>選手人物圖</label><input id="avatarInput" type="file" accept="image/*"><div class="uploadhint">可上傳自己的角色圖、人物照或頭像，會一起出現在配置圖。</div>
 <div class="parts">
 <div class="part"><div class="thumb"><img id="bladeImg" alt=""></div><div><strong id="bladeName">尚未選擇</strong><small>BLADE / 刀刃</small></div><button onclick="openPicker('blade')">選擇</button></div>
 <div class="part"><div class="thumb"><img id="ratchetImg" alt=""></div><div><strong id="ratchetName">尚未選擇</strong><small>RATCHET / 齒輪</small></div><button onclick="openPicker('ratchet')">選擇</button></div>
@@ -34,14 +34,14 @@ footer{text-align:center;color:#61717e;font-size:10px;padding:18px}
 <div class="slot"><img id="pBlade" alt=""><small>BLADE</small><b id="pBladeName">—</b></div>
 <div class="slot"><img id="pRatchet" alt=""><small>RATCHET</small><b id="pRatchetName">—</b></div>
 <div class="slot"><img id="pBit" alt=""><small>BIT</small><b id="pBitName">—</b></div>
-</div><div class="meta"><div><span>COMBO</span><br><b id="pCombo">未命名配置</b></div><div style="text-align:right"><span>PLAYER</span><br><b id="pPlayer">未設定</b></div></div><div class="watermark">ABNORMAL BEYBLADE RESEARCH CENTER · ABRC</div></div>
+</div><div class="meta"><div><span>PLAYER</span><br><b id="pPlayer">未設定</b></div><div class="playerbox"><img id="pAvatar" class="avatar" alt="選手人物圖" style="display:none"><span style="color:#43d9e8;font-size:10px;letter-spacing:2px">ABRC PLAYER</span></div></div><div class="watermark">ABNORMAL BEYBLADE RESEARCH CENTER · ABRC</div></div>
 <div class="actions"><button class="action primary" onclick="downloadPNG()">下載 PNG 圖片</button><button class="action" onclick="resetAll()">清除配置</button></div><div class="status" id="exportStatus">選好零件後即可下載配置圖。</div>
 </section></main><footer>PART IMAGE DATA: BEYDEX PUBLIC RESOURCES · 請遵守原始資料庫授權與使用規範</footer>
 <div class="modal" id="modal"><div class="dialog"><div class="dialogtop"><div><b id="dialogTitle">選擇零件</b><div style="font-size:11px;color:#91a0ad;margin-top:4px">不必輸入英文，直接點選下方零件圖片</div></div><button class="close" onclick="closePicker()">關閉</button></div><input id="search" placeholder="搜尋（可留空，直接瀏覽全部圖片）" style="margin-top:12px"><div class="grid" id="items"></div><div class="status" id="pickerStatus"></div></div></div>
 <script>
 const RAW='https://raw.githubusercontent.com/catgamer109/Beydex-Public-Resources/main/';
 const paths={blade:'blades',ratchet:'ratchets',bit:'bits'};
-let data={blade:[],ratchet:[],bit:[]},active='blade',selected={};
+let data={blade:[],ratchet:[],bit:[]},active='blade',selected={},avatarData='';
 const $=id=>document.getElementById(id);
 function nice(s){return s.replace(/[-_]/g,' ').replace(/\\b\\w/g,c=>c.toUpperCase())}
 async function loadAll(){
@@ -88,15 +88,15 @@ function choose(x){
 }
 function cap(s){return s[0].toUpperCase()+s.slice(1)}
 $('search').addEventListener('input',renderItems);
-$('comboName').addEventListener('input',()=>$('pCombo').textContent=$('comboName').value||'未命名配置');
+$('avatarInput').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=()=>{avatarData=reader.result;$('pAvatar').src=avatarData;$('pAvatar').style.display='block';$('exportStatus').textContent='人物圖已加入配置預覽。';};reader.readAsDataURL(file);});
 $('playerName').addEventListener('input',()=>$('pPlayer').textContent=$('playerName').value||'未設定');
 function resetAll(){
   selected={};
   for(const k of Object.keys(paths)){
     $(k+'Img').src='';$(k+'Name').textContent='尚未選擇';$('p'+cap(k)).src='';$('p'+cap(k)+'Name').textContent='—';
   }
-  $('comboName').value='';$('playerName').value='';
-  $('pCombo').textContent='未命名配置';$('pPlayer').textContent='未設定';
+  $('playerName').value='';$('avatarInput').value='';avatarData='';$('pAvatar').src='';$('pAvatar').style.display='none';
+  $('pPlayer').textContent='未設定';
 }
 async function downloadPNG(){
   if(!Object.keys(selected).length){$('exportStatus').textContent='請至少選擇一個零件。';return}
@@ -120,8 +120,8 @@ async function downloadPNG(){
       ctx.fillStyle='#43d9e8';ctx.font='bold 20px Arial';ctx.textAlign='center';ctx.fillText(labels[i],x+165,700);
     }
     ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font='bold 25px Arial';
-    ctx.fillText('COMBO  '+($('comboName').value||'未命名配置'),65,770);
-    ctx.fillText('PLAYER  '+($('playerName').value||'未設定'),65,815);
+    ctx.fillText('PLAYER  '+($('playerName').value||'未設定'),65,770);
+    if(avatarData){const av=new Image();av.src=avatarData;await new Promise((res,rej)=>{av.onload=res;av.onerror=rej});ctx.save();ctx.beginPath();ctx.arc(1060,770,62,0,Math.PI*2);ctx.clip();const sc=Math.max(124/av.width,124/av.height);ctx.drawImage(av,1060-av.width*sc/2,770-av.height*sc/2,av.width*sc,av.height*sc);ctx.restore();ctx.strokeStyle='#43d9e8';ctx.lineWidth=4;ctx.beginPath();ctx.arc(1060,770,64,0,Math.PI*2);ctx.stroke();}
     ctx.fillStyle='#91a0ad';ctx.font='14px Arial';ctx.fillText('ABRC · BEYBLADE COMBO BUILDER',800,845);
     const a=document.createElement('a');a.download='ABRC-combo.png';a.href=c.toDataURL('image/png');a.click();
     $('exportStatus').textContent='PNG 已產生。';
