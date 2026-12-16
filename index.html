@@ -44,7 +44,7 @@ const RAW='https://raw.githubusercontent.com/catgamer109/Beydex-Public-Resources
 const paths={blade:'blades',ratchet:'ratchets',bit:'bits'};
 let data={blade:[],ratchet:[],bit:[]},active='blade',selected={};
 const $=id=>document.getElementById(id);
-function nice(s){return s.replace(/[-_]/g,' ').replace(/\\b\\w/g,c=>c.toUpperCase())}
+function nice(s){return s.replace(/[-_]/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}
 async function loadAll(){
   const status=$('loadStatus');
   try{
@@ -53,7 +53,7 @@ async function loadAll(){
     if(!r.ok) throw new Error('資料庫連線失敗（HTTP '+r.status+'）');
     const json=await r.json();
     if(!json.tree) throw new Error('圖片清單格式錯誤');
-    const files=json.tree.filter(x=>x.type==='blob' && /^Part-Images\\/(blades|ratchets|bits)\\//i.test(x.path) && /\\.(png|webp|jpe?g)$/i.test(x.path));
+    const files=json.tree.filter(x=>x.type==='blob' && /^Part-Images\/(blades|ratchets|bits)\//i.test(x.path) && /\.(png|webp|jpe?g)$/i.test(x.path));
     for(const kind of Object.keys(paths)){
       const prefix='Part-Images/'+paths[kind]+'/';
       const group={};
@@ -72,7 +72,7 @@ async function loadAll(){
           chosen=[preferred];
         }
         for(const item of chosen){
-          let label=kind==='bit' ? nice(item.name.replace(/\\.[^.]+$/,'')) : nice(folder);
+          let label=kind==='bit' ? nice(item.name.replace(/\.[^.]+$/,'')) : nice(folder);
           if(kind!=='blade' && items.length>1 && kind==='ratchet') label=nice(folder);
           out.push({name:label,src:RAW+item.file.path});
         }
