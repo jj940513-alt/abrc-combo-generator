@@ -16,32 +16,23 @@ label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}input,se
 .modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:14px;z-index:5}.modal.open{display:flex}.dialog{width:min(760px,100%);max-height:90vh;overflow:auto;background:#101923;border:1px solid #435565;border-radius:14px;padding:16px}.dialogtop{display:flex;justify-content:space-between;align-items:center;gap:10px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px;margin-top:14px}.item{background:#0a1118;border:1px solid #293b49;border-radius:8px;padding:8px;cursor:pointer;text-align:center;min-width:0}.item:hover{border-color:var(--cyan)}.item img{width:100%;height:95px;object-fit:contain}.item div{font-size:11px;overflow-wrap:anywhere;margin-top:4px}.close{background:transparent;color:#fff;border:1px solid #445;padding:7px 10px;border-radius:7px}
 footer{text-align:center;color:#61717e;font-size:10px;padding:18px}
 @media(max-width:760px){main{grid-template-columns:1fr}.panel{padding:14px}.preview{min-height:300px}}
-</style></head>
+/* IG 4:5 layout */ .set-editor{border:1px solid var(--line);border-radius:10px;padding:10px;background:#0a1118}.set-editor>b{display:block;color:var(--red);font-size:13px;letter-spacing:2px;margin:2px 0 8px}.poster-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #344554;padding:8px 4px 18px}.poster-title{display:block;font-size:44px;letter-spacing:3px;margin-top:8px}.poster-title span{font-size:14px;color:var(--red);letter-spacing:2px}.poster-sub{font-size:9px;color:#91a0ad;letter-spacing:2px;margin-top:8px}.poster-mark{font-size:48px;font-weight:900;color:var(--red);text-align:center;line-height:.9}.poster-mark small{font-size:9px;letter-spacing:2px;color:var(--cyan)}.poster-player{display:flex;align-items:center;gap:20px;padding:22px 6px;border-bottom:1px solid #344554}.avatar{width:140px;height:140px;border-radius:12px;border:2px solid var(--cyan);object-fit:cover;background:#101923}.poster-player small,.poster-player span{display:block;color:var(--cyan);font-size:10px;letter-spacing:2px}.poster-player b{display:block;font-size:26px;margin:8px 0}.poster-player span{color:#91a0ad;font-size:9px}.poster-combos{display:grid;gap:12px;margin:16px 0}.poster-set{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:stretch;background:#0b131c;border:1px solid #2b3e4d;border-radius:8px;padding:9px}.set-number{font-size:25px;color:var(--red);font-weight:900;display:grid;place-items:center}.set-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.poster-set .slot{min-height:125px;padding:4px}.poster-set .slot img{height:82px}.poster-set .slot b{font-size:9px;overflow-wrap:anywhere}.poster-set .slot small{font-size:8px}.preview{padding:20px}.watermark{border-top:1px solid #344554;padding-top:12px;margin-top:12px}@media(min-width:761px){#capture{max-width:540px;margin:0 auto}}@media(max-width:760px){.poster-title{font-size:38px}.poster-player .avatar{width:118px;height:118px}.preview{padding:14px}.poster-set{grid-template-columns:38px 1fr}.poster-set .slot{min-height:112px}.poster-set .slot img{height:70px}}</style></head>
 <body>
 <header><div class="tag">ABNORMAL BEYBLADE RESEARCH CENTER</div><h1>陀螺配置圖生成器</h1><p>BUILD YOUR COMBO. DEFINE YOUR STYLE.</p></header>
 <main>
 <section class="panel"><h2>01 / 配置設定</h2>
 <label>選手名稱</label><input id="playerName" placeholder="輸入選手名稱">
 <label>選手人物圖</label><input id="avatarInput" type="file" accept="image/*"><div class="uploadhint">可上傳自己的角色圖、人物照或頭像，會一起出現在配置圖。</div>
-<div class="parts">
-<div class="part"><div class="thumb"><img id="bladeImg" alt=""></div><div><strong id="bladeName">尚未選擇</strong><small>BLADE / 刀刃</small></div><button onclick="openPicker('blade')">選擇</button></div>
-<div class="part"><div class="thumb"><img id="ratchetImg" alt=""></div><div><strong id="ratchetName">尚未選擇</strong><small>RATCHET / 齒輪</small></div><button onclick="openPicker('ratchet')">選擇</button></div>
-<div class="part"><div class="thumb"><img id="bitImg" alt=""></div><div><strong id="bitName">尚未選擇</strong><small>BIT / 軸心</small></div><button onclick="openPicker('bit')">選擇</button></div>
-</div><div class="status" id="loadStatus">正在載入 Beydex 零件資料…</div></section>
+<div class="parts"><div class="set-editor"><b>陀螺 1</b><div class="part"><div class="thumb"><img id="bladeImg1" alt=""></div><div><strong id="bladeName1">尚未選擇</strong><small>BLADE / 刀刃</small></div><button onclick="openPicker('blade',1)">選擇</button></div><div class="part"><div class="thumb"><img id="ratchetImg1" alt=""></div><div><strong id="ratchetName1">尚未選擇</strong><small>RATCHET / 齒輪</small></div><button onclick="openPicker('ratchet',1)">選擇</button></div><div class="part"><div class="thumb"><img id="bitImg1" alt=""></div><div><strong id="bitName1">尚未選擇</strong><small>BIT / 軸心</small></div><button onclick="openPicker('bit',1)">選擇</button></div></div><div class="set-editor"><b>陀螺 2</b><div class="part"><div class="thumb"><img id="bladeImg2" alt=""></div><div><strong id="bladeName2">尚未選擇</strong><small>BLADE / 刀刃</small></div><button onclick="openPicker('blade',2)">選擇</button></div><div class="part"><div class="thumb"><img id="ratchetImg2" alt=""></div><div><strong id="ratchetName2">尚未選擇</strong><small>RATCHET / 齒輪</small></div><button onclick="openPicker('ratchet',2)">選擇</button></div><div class="part"><div class="thumb"><img id="bitImg2" alt=""></div><div><strong id="bitName2">尚未選擇</strong><small>BIT / 軸心</small></div><button onclick="openPicker('bit',2)">選擇</button></div></div><div class="set-editor"><b>陀螺 3</b><div class="part"><div class="thumb"><img id="bladeImg3" alt=""></div><div><strong id="bladeName3">尚未選擇</strong><small>BLADE / 刀刃</small></div><button onclick="openPicker('blade',3)">選擇</button></div><div class="part"><div class="thumb"><img id="ratchetImg3" alt=""></div><div><strong id="ratchetName3">尚未選擇</strong><small>RATCHET / 齒輪</small></div><button onclick="openPicker('ratchet',3)">選擇</button></div><div class="part"><div class="thumb"><img id="bitImg3" alt=""></div><div><strong id="bitName3">尚未選擇</strong><small>BIT / 軸心</small></div><button onclick="openPicker('bit',3)">選擇</button></div></div></div><div class="status" id="loadStatus">正在載入 Beydex 零件資料…</div></section>
 <section class="panel"><h2>02 / 配置預覽</h2>
-<div class="preview" id="capture"><div class="preview-head"><div><b>ABRC</b><div style="font-size:10px;color:#9baab5;margin-top:4px">COMBO SPECIFICATION</div></div><span>BEYBLADE X / CUSTOM</span></div>
-<div class="combo">
-<div class="slot"><img id="pBlade" alt=""><small>BLADE</small><b id="pBladeName">—</b></div>
-<div class="slot"><img id="pRatchet" alt=""><small>RATCHET</small><b id="pRatchetName">—</b></div>
-<div class="slot"><img id="pBit" alt=""><small>BIT</small><b id="pBitName">—</b></div>
-</div><div class="meta"><div><span>PLAYER</span><br><b id="pPlayer">未設定</b></div><div class="playerbox"><img id="pAvatar" class="avatar" alt="選手人物圖" style="display:none"><span style="color:#43d9e8;font-size:10px;letter-spacing:2px">ABRC PLAYER</span></div></div><div class="watermark">ABNORMAL BEYBLADE RESEARCH CENTER · ABRC</div></div>
+<div class="preview" id="capture"><div class="poster-top"><div><div class="tag">ABNORMAL BEYBLADE RESEARCH CENTER</div><b class="poster-title">ABRC <span>COMBO FILE</span></b><div class="poster-sub">BEYBLADE X / THREE COMBOS / PLAYER PROFILE</div></div><div class="poster-mark">03<br><small>BUILDS</small></div></div><div class="poster-player"><img id="pAvatar" class="avatar" alt="選手人物圖" style="display:none"><div><small>PLAYER / 選手</small><b id="pPlayer">未設定</b><span>ABRC PLAYER DATABASE</span></div></div><div class="poster-combos"><div class="poster-set"><div class="set-number">01</div><div class="set-parts"><div class="slot"><img id="pBlade1" alt=""><small>BLADE</small><b id="pBladeName1">—</b></div><div class="slot"><img id="pRatchet1" alt=""><small>RATCHET</small><b id="pRatchetName1">—</b></div><div class="slot"><img id="pBit1" alt=""><small>BIT</small><b id="pBitName1">—</b></div></div></div><div class="poster-set"><div class="set-number">02</div><div class="set-parts"><div class="slot"><img id="pBlade2" alt=""><small>BLADE</small><b id="pBladeName2">—</b></div><div class="slot"><img id="pRatchet2" alt=""><small>RATCHET</small><b id="pRatchetName2">—</b></div><div class="slot"><img id="pBit2" alt=""><small>BIT</small><b id="pBitName2">—</b></div></div></div><div class="poster-set"><div class="set-number">03</div><div class="set-parts"><div class="slot"><img id="pBlade3" alt=""><small>BLADE</small><b id="pBladeName3">—</b></div><div class="slot"><img id="pRatchet3" alt=""><small>RATCHET</small><b id="pRatchetName3">—</b></div><div class="slot"><img id="pBit3" alt=""><small>BIT</small><b id="pBitName3">—</b></div></div></div></div><div class="watermark">ABNORMAL BEYBLADE RESEARCH CENTER <b>· ABRC</b></div></div>
 <div class="actions"><button class="action primary" onclick="downloadPNG()">下載 PNG 圖片</button><button class="action" onclick="resetAll()">清除配置</button></div><div class="status" id="exportStatus">選好零件後即可下載配置圖。</div>
 </section></main><footer>PART IMAGE DATA: BEYDEX PUBLIC RESOURCES · 請遵守原始資料庫授權與使用規範</footer>
 <div class="modal" id="modal"><div class="dialog"><div class="dialogtop"><div><b id="dialogTitle">選擇零件</b><div style="font-size:11px;color:#91a0ad;margin-top:4px">不必輸入英文，直接點選下方零件圖片</div></div><button class="close" onclick="closePicker()">關閉</button></div><input id="search" placeholder="搜尋（可留空，直接瀏覽全部圖片）" style="margin-top:12px"><div class="grid" id="items"></div><div class="status" id="pickerStatus"></div></div></div>
 <script>
 const RAW='https://raw.githubusercontent.com/catgamer109/Beydex-Public-Resources/main/';
 const paths={blade:'blades',ratchet:'ratchets',bit:'bits'};
-let data={blade:[],ratchet:[],bit:[]},active='blade',selected={},avatarData='';
+let data={blade:[],ratchet:[],bit:[]},active='blade',activeSet=1,selected=[{},{},{}],avatarData='';
 const $=id=>document.getElementById(id);
 function nice(s){return s.replace(/[-_]/g,' ').replace(/\\b\\w/g,c=>c.toUpperCase())}
 async function loadAll(){
@@ -59,8 +50,8 @@ async function loadAll(){
     status.textContent='圖片清單載入失敗：'+e.message+'。請重新整理頁面再試。';
   }
 }
-function openPicker(kind){
-  active=kind;
+function openPicker(kind,setNo){
+  active=kind;activeSet=setNo;
   $('dialogTitle').textContent='選擇'+({blade:'刀刃',ratchet:'齒輪',bit:'軸心'}[kind]);
   $('search').value='';
   renderItems();
@@ -79,11 +70,11 @@ function renderItems(){
   $('pickerStatus').textContent=arr.length?'直接點選圖片｜共 '+arr.length+' 款':'找不到符合的零件，清除搜尋即可瀏覽全部';
 }
 function choose(x){
-  selected[active]=x;
-  $(active+'Img').src=x.src;
-  $(active+'Name').textContent=x.name;
-  $('p'+cap(active)).src=x.src;
-  $('p'+cap(active)+'Name').textContent=x.name;
+  selected[activeSet-1][active]=x;
+  $(active+'Img'+activeSet).src=x.src;
+  $(active+'Name'+activeSet).textContent=x.name;
+  $('p'+cap(active)+activeSet).src=x.src;
+  $('p'+cap(active)+'Name'+activeSet).textContent=x.name;
   closePicker();
 }
 function cap(s){return s[0].toUpperCase()+s.slice(1)}
@@ -91,41 +82,30 @@ $('search').addEventListener('input',renderItems);
 $('avatarInput').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=()=>{avatarData=reader.result;$('pAvatar').src=avatarData;$('pAvatar').style.display='block';$('exportStatus').textContent='人物圖已加入配置預覽。';};reader.readAsDataURL(file);});
 $('playerName').addEventListener('input',()=>$('pPlayer').textContent=$('playerName').value||'未設定');
 function resetAll(){
-  selected={};
-  for(const k of Object.keys(paths)){
-    $(k+'Img').src='';$(k+'Name').textContent='尚未選擇';$('p'+cap(k)).src='';$('p'+cap(k)+'Name').textContent='—';
+  selected=[{},{},{}];
+  for(let n=1;n<=3;n++)for(const k of Object.keys(paths)){
+    $(k+'Img'+n).src='';$(k+'Name'+n).textContent='尚未選擇';$('p'+cap(k)+n).src='';$('p'+cap(k)+'Name'+n).textContent='—';
   }
-  $('playerName').value='';$('avatarInput').value='';avatarData='';$('pAvatar').src='';$('pAvatar').style.display='none';
-  $('pPlayer').textContent='未設定';
+  $('playerName').value='';$('avatarInput').value='';avatarData='';$('pAvatar').src='';$('pAvatar').style.display='none';$('pPlayer').textContent='未設定';
 }
 async function downloadPNG(){
-  if(!Object.keys(selected).length){$('exportStatus').textContent='請至少選擇一個零件。';return}
-  try{
-    const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=1200;c.height=900;
-    ctx.fillStyle='#090f16';ctx.fillRect(0,0,1200,900);ctx.strokeStyle='#34495a';ctx.lineWidth=3;ctx.strokeRect(30,30,1140,840);
-    ctx.fillStyle='#43d9e8';ctx.font='bold 28px Arial';ctx.fillText('ABNORMAL BEYBLADE RESEARCH CENTER',65,85);
-    ctx.fillStyle='#fff';ctx.font='bold 64px Arial';ctx.fillText('ABRC',65,165);
-    ctx.fillStyle='#ff3b45';ctx.font='bold 22px Arial';ctx.fillText('COMBO SPECIFICATION / BEYBLADE X',65,210);
-    const kinds=['blade','ratchet','bit'],labels=['BLADE','RATCHET','BIT'];
-    for(let i=0;i<3;i++){
-      const x=65+i*370;ctx.strokeStyle='#34495a';ctx.strokeRect(x,270,330,390);
-      const item=selected[kinds[i]];
-      if(item){
-        const img=new Image();img.crossOrigin='anonymous';img.src=item.src;
-        await new Promise((res,rej)=>{img.onload=res;img.onerror=rej});
-        const scale=Math.min(290/img.width,290/img.height);
-        ctx.drawImage(img,x+(330-img.width*scale)/2,285+(300-img.height*scale)/2,img.width*scale,img.height*scale);
-        ctx.fillStyle='#fff';ctx.font='bold 18px Arial';ctx.textAlign='center';ctx.fillText(item.name.slice(0,27),x+165,635);
-      }
-      ctx.fillStyle='#43d9e8';ctx.font='bold 20px Arial';ctx.textAlign='center';ctx.fillText(labels[i],x+165,700);
-    }
-    ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font='bold 25px Arial';
-    ctx.fillText('PLAYER  '+($('playerName').value||'未設定'),65,770);
-    if(avatarData){const av=new Image();av.src=avatarData;await new Promise((res,rej)=>{av.onload=res;av.onerror=rej});ctx.save();ctx.beginPath();ctx.arc(1060,770,62,0,Math.PI*2);ctx.clip();const sc=Math.max(124/av.width,124/av.height);ctx.drawImage(av,1060-av.width*sc/2,770-av.height*sc/2,av.width*sc,av.height*sc);ctx.restore();ctx.strokeStyle='#43d9e8';ctx.lineWidth=4;ctx.beginPath();ctx.arc(1060,770,64,0,Math.PI*2);ctx.stroke();}
-    ctx.fillStyle='#91a0ad';ctx.font='14px Arial';ctx.fillText('ABRC · BEYBLADE COMBO BUILDER',800,845);
-    const a=document.createElement('a');a.download='ABRC-combo.png';a.href=c.toDataURL('image/png');a.click();
-    $('exportStatus').textContent='PNG 已產生。';
-  }catch(e){$('exportStatus').textContent='圖片匯出失敗，請重新選擇零件後再試。';}
+ if(!selected.some(set=>Object.keys(set).length)){ $('exportStatus').textContent='請至少選擇一顆陀螺的零件。';return; }
+ try{
+ const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=1080;c.height=1350;
+ ctx.fillStyle='#080e15';ctx.fillRect(0,0,1080,1350);
+ for(let y=0;y<1350;y+=8){ctx.fillStyle=y%16===0?'#0c1620':'#0a121b';ctx.fillRect(0,y,1080,1);}
+ ctx.strokeStyle='#34495a';ctx.lineWidth=3;ctx.strokeRect(28,28,1024,1294);
+ ctx.fillStyle='#43d9e8';ctx.font='bold 22px Arial';ctx.fillText('ABNORMAL BEYBLADE RESEARCH CENTER',65,82);
+ ctx.fillStyle='#fff';ctx.font='bold 72px Arial';ctx.fillText('ABRC',65,166);
+ ctx.fillStyle='#ff3b45';ctx.font='bold 22px Arial';ctx.fillText('THREE COMBOS / BEYBLADE X',65,210);
+ if(avatarData){const av=new Image();av.src=avatarData;await new Promise((res,rej)=>{av.onload=res;av.onerror=rej});const box=220,ax=820,ay=70,sc=Math.max(box/av.width,box/av.height);ctx.save();ctx.beginPath();ctx.arc(ax+box/2,ay+box/2,box/2,0,Math.PI*2);ctx.clip();ctx.drawImage(av,ax+(box-av.width*sc)/2,ay+(box-av.height*sc)/2,av.width*sc,av.height*sc);ctx.restore();ctx.strokeStyle='#43d9e8';ctx.lineWidth=5;ctx.beginPath();ctx.arc(ax+box/2,ay+box/2,box/2,0,Math.PI*2);ctx.stroke();}
+ ctx.fillStyle='#91a0ad';ctx.font='bold 16px Arial';ctx.fillText('PLAYER',65,280);ctx.fillStyle='#fff';ctx.font='bold 36px Arial';ctx.fillText(($('playerName').value||'未設定').slice(0,24),65,326);
+ const kinds=['blade','ratchet','bit'],labels=['BLADE','RATCHET','BIT'];
+ for(let n=0;n<3;n++){const top=380+n*285;ctx.fillStyle='#111d28';ctx.fillRect(55,top,970,250);ctx.strokeStyle='#34495a';ctx.lineWidth=2;ctx.strokeRect(55,top,970,250);ctx.fillStyle='#ff3b45';ctx.font='bold 44px Arial';ctx.fillText('0'+(n+1),78,top+60);
+ for(let i=0;i<3;i++){const x=190+i*270,item=selected[n][kinds[i]];if(item){const img=new Image();img.crossOrigin='anonymous';img.src=item.src;await new Promise((res,rej)=>{img.onload=res;img.onerror=rej});const scale=Math.min(185/img.width,165/img.height);ctx.drawImage(img,x+(190-img.width*scale)/2,top+10+(170-img.height*scale)/2,img.width*scale,img.height*scale);ctx.fillStyle='#fff';ctx.font='bold 15px Arial';ctx.textAlign='center';ctx.fillText(item.name.slice(0,24),x+95,top+205);}else{ctx.fillStyle='#647583';ctx.font='14px Arial';ctx.textAlign='center';ctx.fillText('尚未選擇',x+95,top+105);}ctx.fillStyle='#43d9e8';ctx.font='bold 13px Arial';ctx.textAlign='center';ctx.fillText(labels[i],x+95,top+230);}}
+ ctx.textAlign='left';ctx.fillStyle='#91a0ad';ctx.font='bold 14px Arial';ctx.fillText('ABNORMAL BEYBLADE RESEARCH CENTER  ·  ABRC',65,1290);
+ const link=document.createElement('a');link.download='ABRC-3-combos-IG.png';link.href=c.toDataURL('image/png');link.click();$('exportStatus').textContent='IG 直式 PNG 已產生（1080 × 1350）。';
+ }catch(e){console.error(e);$('exportStatus').textContent='圖片匯出失敗，請確認零件圖片可正常載入後再試。';}
 }
 loadAll();
 </script></body></html>
