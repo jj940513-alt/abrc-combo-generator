@@ -39,50 +39,24 @@ footer{text-align:center;color:#61717e;font-size:10px;padding:18px}
 </section></main><footer>PART IMAGE DATA: BEYDEX PUBLIC RESOURCES · 請遵守原始資料庫授權與使用規範</footer>
 <div class="modal" id="modal"><div class="dialog"><div class="dialogtop"><div><b id="dialogTitle">選擇零件</b><div style="font-size:11px;color:#91a0ad;margin-top:4px">不必輸入英文，直接點選下方零件圖片</div></div><button class="close" onclick="closePicker()">關閉</button></div><input id="search" placeholder="搜尋（可留空，直接瀏覽全部圖片）" style="margin-top:12px"><div class="grid" id="items"></div><div class="status" id="pickerStatus"></div></div></div>
 <script>
-const TREE_API='https://api.github.com/repos/catgamer109/Beydex-Public-Resources/git/trees/main?recursive=1';
 const RAW='https://raw.githubusercontent.com/catgamer109/Beydex-Public-Resources/main/';
 const paths={blade:'blades',ratchet:'ratchets',bit:'bits'};
 let data={blade:[],ratchet:[],bit:[]},active='blade',selected={};
 const $=id=>document.getElementById(id);
-function nice(s){return s.replace(/[-_]/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}
+function nice(s){return s.replace(/[-_]/g,' ').replace(/\\b\\w/g,c=>c.toUpperCase())}
 async function loadAll(){
   const status=$('loadStatus');
   try{
-    status.textContent='正在連接零件圖片資料庫…';
-    const r=await fetch(TREE_API);
-    if(!r.ok) throw new Error('資料庫連線失敗（HTTP '+r.status+'）');
-    const json=await r.json();
-    if(!json.tree) throw new Error('圖片清單格式錯誤');
-    const files=json.tree.filter(x=>x.type==='blob' && /^Part-Images\/(blades|ratchets|bits)\//i.test(x.path) && /\.(png|webp|jpe?g)$/i.test(x.path));
-    for(const kind of Object.keys(paths)){
-      const prefix='Part-Images/'+paths[kind]+'/';
-      const group={};
-      for(const file of files.filter(x=>x.path.startsWith(prefix))){
-        const rest=file.path.slice(prefix.length), parts=rest.split('/');
-        if(parts.length<2) continue;
-        const folder=parts[0], name=parts.slice(1).join('/');
-        (group[folder] ||= []).push({file, name});
-      }
-      let out=[];
-      for(const [folder,items] of Object.entries(group)){
-        items.sort((a,b)=>a.name.localeCompare(b.name));
-        let chosen=items;
-        if(kind==='blade'){
-          const preferred=items.find(x=>x.name.toLowerCase()==='default.webp') || items.find(x=>x.name.toLowerCase().endsWith('.png')) || items[0];
-          chosen=[preferred];
-        }
-        for(const item of chosen){
-          let label=kind==='bit' ? nice(item.name.replace(/\.[^.]+$/,'')) : nice(folder);
-          if(kind!=='blade' && items.length>1 && kind==='ratchet') label=nice(folder);
-          out.push({name:label,src:RAW+item.file.path});
-        }
-      }
-      data[kind]=out.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));
-    }
-    status.textContent='圖片載入完成：刀刃 '+data.blade.length+' 款｜齒輪 '+data.ratchet.length+' 款｜軸心 '+data.bit.length+' 款。點選「選擇」即可用圖片挑選。';
+    status.textContent='正在載入零件圖片清單…';
+    const r=await fetch('./parts.json');
+    if(!r.ok) throw new Error('零件清單讀取失敗（HTTP '+r.status+'）');
+    const items=await r.json();
+    if(!Array.isArray(items)) throw new Error('零件清單格式錯誤');
+    for(const kind of Object.keys(paths)) data[kind]=items.filter(x=>x.kind===kind);
+    status.textContent='圖片清單載入完成：刀刃 '+data.blade.length+' 款｜齒輪 '+data.ratchet.length+' 款｜軸心 '+data.bit.length+' 款。點選「選擇」即可用圖片挑選。';
   }catch(e){
     console.error(e);
-    status.textContent='圖片載入失敗：'+e.message+'。請重新整理頁面再試。';
+    status.textContent='圖片清單載入失敗：'+e.message+'。請重新整理頁面再試。';
   }
 }
 function openPicker(kind){
