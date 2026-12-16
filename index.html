@@ -37,25 +37,121 @@ footer{text-align:center;color:#61717e;font-size:10px;padding:18px}
 </div><div class="meta"><div><span>COMBO</span><br><b id="pCombo">未命名配置</b></div><div style="text-align:right"><span>PLAYER</span><br><b id="pPlayer">未設定</b></div></div><div class="watermark">ABNORMAL BEYBLADE RESEARCH CENTER · ABRC</div></div>
 <div class="actions"><button class="action primary" onclick="downloadPNG()">下載 PNG 圖片</button><button class="action" onclick="resetAll()">清除配置</button></div><div class="status" id="exportStatus">選好零件後即可下載配置圖。</div>
 </section></main><footer>PART IMAGE DATA: BEYDEX PUBLIC RESOURCES · 請遵守原始資料庫授權與使用規範</footer>
-<div class="modal" id="modal"><div class="dialog"><div class="dialogtop"><div><b id="dialogTitle">選擇零件</b><div style="font-size:11px;color:#91a0ad;margin-top:4px">點選圖片即可套用</div></div><button class="close" onclick="closePicker()">關閉</button></div><input id="search" placeholder="搜尋零件名稱…" style="margin-top:12px"><div class="grid" id="items"></div><div class="status" id="pickerStatus"></div></div></div>
+<div class="modal" id="modal"><div class="dialog"><div class="dialogtop"><div><b id="dialogTitle">選擇零件</b><div style="font-size:11px;color:#91a0ad;margin-top:4px">不必輸入英文，直接點選下方零件圖片</div></div><button class="close" onclick="closePicker()">關閉</button></div><input id="search" placeholder="搜尋（可留空，直接瀏覽全部圖片）" style="margin-top:12px"><div class="grid" id="items"></div><div class="status" id="pickerStatus"></div></div></div>
 <script>
-const API='https://api.github.com/repos/catgamer109/Beydex-Public-Resources/contents/Part-Images/';
+const TREE_API='https://api.github.com/repos/catgamer109/Beydex-Public-Resources/git/trees/main?recursive=1';
 const RAW='https://raw.githubusercontent.com/catgamer109/Beydex-Public-Resources/main/';
 const paths={blade:'blades',ratchet:'ratchets',bit:'bits'};
 let data={blade:[],ratchet:[],bit:[]},active='blade',selected={};
 const $=id=>document.getElementById(id);
-async function list(path){const r=await fetch(API+path);if(!r.ok)throw Error('GitHub 資料讀取失敗');return r.json()}
-function nice(s){return s.replace(/[-_]/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}
-async function loadAll(){try{for(const kind of Object.keys(paths)){const folders=await list(paths[kind]);let out=[];for(const f of folders.filter(x=>x.type==='dir')){try{const files=await list(paths[kind]+'/'+f.name);for(const im of files.filter(x=>/\.(png|webp|jpg|jpeg)$/i.test(x.name))){out.push({name:nice(f.name)+(files.filter(z=>/\.(png|webp|jpg|jpeg)$/i.test(z.name)).length>1?' · '+im.name.replace(/\.[^.]+$/,''):''),src:im.download_url||RAW+'Part-Images/'+paths[kind]+'/'+f.name+'/'+im.name})}}catch(e){}}data[kind]=out} $('loadStatus').textContent='零件資料載入完成：刀刃 '+data.blade.length+'｜齒輪 '+data.ratchet.length+'｜軸心 '+data.bit.length}catch(e){$('loadStatus').textContent='資料載入失敗，請重新整理或稍後再試。'}}
-function openPicker(kind){active=kind;$('dialogTitle').textContent='選擇'+({blade:'刀刃',ratchet:'齒輪',bit:'軸心'}[kind]);$('search').value='';renderItems();$('modal').classList.add('open')}
+function nice(s){return s.replace(/[-_]/g,' ').replace(/\\b\\w/g,c=>c.toUpperCase())}
+async function loadAll(){
+  const status=$('loadStatus');
+  try{
+    status.textContent='正在連接零件圖片資料庫…';
+    const r=await fetch(TREE_API);
+    if(!r.ok) throw new Error('資料庫連線失敗（HTTP '+r.status+'）');
+    const json=await r.json();
+    if(!json.tree) throw new Error('圖片清單格式錯誤');
+    const files=json.tree.filter(x=>x.type==='blob' && /^Part-Images\\/(blades|ratchets|bits)\\//i.test(x.path) && /\\.(png|webp|jpe?g)$/i.test(x.path));
+    for(const kind of Object.keys(paths)){
+      const prefix='Part-Images/'+paths[kind]+'/';
+      const group={};
+      for(const file of files.filter(x=>x.path.startsWith(prefix))){
+        const rest=file.path.slice(prefix.length), parts=rest.split('/');
+        if(parts.length<2) continue;
+        const folder=parts[0], name=parts.slice(1).join('/');
+        (group[folder] ||= []).push({file, name});
+      }
+      let out=[];
+      for(const [folder,items] of Object.entries(group)){
+        items.sort((a,b)=>a.name.localeCompare(b.name));
+        let chosen=items;
+        if(kind==='blade'){
+          const preferred=items.find(x=>x.name.toLowerCase()==='default.webp') || items.find(x=>x.name.toLowerCase().endsWith('.png')) || items[0];
+          chosen=[preferred];
+        }
+        for(const item of chosen){
+          let label=kind==='bit' ? nice(item.name.replace(/\\.[^.]+$/,'')) : nice(folder);
+          if(kind!=='blade' && items.length>1 && kind==='ratchet') label=nice(folder);
+          out.push({name:label,src:RAW+item.file.path});
+        }
+      }
+      data[kind]=out.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));
+    }
+    status.textContent='圖片載入完成：刀刃 '+data.blade.length+' 款｜齒輪 '+data.ratchet.length+' 款｜軸心 '+data.bit.length+' 款。點選「選擇」即可用圖片挑選。';
+  }catch(e){
+    console.error(e);
+    status.textContent='圖片載入失敗：'+e.message+'。請重新整理頁面再試。';
+  }
+}
+function openPicker(kind){
+  active=kind;
+  $('dialogTitle').textContent='選擇'+({blade:'刀刃',ratchet:'齒輪',bit:'軸心'}[kind]);
+  $('search').value='';
+  renderItems();
+  $('modal').classList.add('open');
+}
 function closePicker(){$('modal').classList.remove('open')}
-function renderItems(){const q=$('search').value.toLowerCase();const arr=data[active].filter(x=>x.name.toLowerCase().includes(q));$('items').innerHTML=arr.map((x,i)=>'<div class="item" data-index="'+data[active].indexOf(x)+'"><img loading="lazy" src="'+x.src+'"><div>'+x.name+'</div></div>').join('');$('items').querySelectorAll('.item').forEach(el=>el.onclick=()=>choose(data[active][+el.dataset.index]));$('pickerStatus').textContent=arr.length?'共 '+arr.length+' 項':'找不到符合的零件'}
-function choose(x){selected[active]=x;$(active+'Img').src=x.src;$(active+'Name').textContent=x.name;$('p'+cap(active)).src=x.src;$('p'+cap(active)+'Name').textContent=x.name;closePicker()}
+function renderItems(){
+  const q=$('search').value.trim().toLowerCase();
+  const arr=data[active].filter(x=>x.name.toLowerCase().includes(q));
+  $('items').innerHTML=arr.map((x,i)=>'<div class="item" data-index="'+data[active].indexOf(x)+'"><img loading="lazy" src="'+x.src+'" alt="'+x.name+'"><div>'+x.name+'</div></div>').join('');
+  $('items').querySelectorAll('.item').forEach(el=>{
+    const img=el.querySelector('img');
+    img.onerror=()=>{img.style.display='none';el.insertAdjacentHTML('afterbegin','<div style="height:95px;display:grid;place-items:center;color:#91a0ad;font-size:12px">圖片載入中…</div>')};
+    el.onclick=()=>choose(data[active][+el.dataset.index]);
+  });
+  $('pickerStatus').textContent=arr.length?'直接點選圖片｜共 '+arr.length+' 款':'找不到符合的零件，清除搜尋即可瀏覽全部';
+}
+function choose(x){
+  selected[active]=x;
+  $(active+'Img').src=x.src;
+  $(active+'Name').textContent=x.name;
+  $('p'+cap(active)).src=x.src;
+  $('p'+cap(active)+'Name').textContent=x.name;
+  closePicker();
+}
 function cap(s){return s[0].toUpperCase()+s.slice(1)}
 $('search').addEventListener('input',renderItems);
 $('comboName').addEventListener('input',()=>$('pCombo').textContent=$('comboName').value||'未命名配置');
 $('playerName').addEventListener('input',()=>$('pPlayer').textContent=$('playerName').value||'未設定');
-function resetAll(){selected={};for(const k of Object.keys(paths)){ $(k+'Img').src='';$(k+'Name').textContent='尚未選擇';$('p'+cap(k)).src='';$('p'+cap(k)+'Name').textContent='—'}$('comboName').value='';$('playerName').value='';$('pCombo').textContent='未命名配置';$('pPlayer').textContent='未設定'}
-async function downloadPNG(){if(!Object.keys(selected).length){$('exportStatus').textContent='請至少選擇一個零件。';return}try{const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=1200;c.height=900;ctx.fillStyle='#090f16';ctx.fillRect(0,0,1200,900);ctx.strokeStyle='#34495a';ctx.lineWidth=3;ctx.strokeRect(30,30,1140,840);ctx.fillStyle='#43d9e8';ctx.font='bold 28px Arial';ctx.fillText('ABNORMAL BEYBLADE RESEARCH CENTER',65,85);ctx.fillStyle='#fff';ctx.font='bold 64px Arial';ctx.fillText('ABRC',65,165);ctx.fillStyle='#ff3b45';ctx.font='bold 22px Arial';ctx.fillText('COMBO SPECIFICATION / BEYBLADE X',65,210);const kinds=['blade','ratchet','bit'],labels=['BLADE','RATCHET','BIT'];for(let i=0;i<3;i++){const x=65+i*370;ctx.strokeStyle='#34495a';ctx.strokeRect(x,270,330,390);const item=selected[kinds[i]];if(item){const img=new Image();img.crossOrigin='anonymous';img.src=item.src;await new Promise((res,rej)=>{img.onload=res;img.onerror=rej});const scale=Math.min(290/img.width,290/img.height);ctx.drawImage(img,x+(330-img.width*scale)/2,285+(300-img.height*scale)/2,img.width*scale,img.height*scale);ctx.fillStyle='#fff';ctx.font='bold 18px Arial';ctx.textAlign='center';ctx.fillText(item.name.slice(0,27),x+165,635)}ctx.fillStyle='#43d9e8';ctx.font='bold 20px Arial';ctx.textAlign='center';ctx.fillText(labels[i],x+165,700)}ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font='bold 25px Arial';ctx.fillText('COMBO  '+($('comboName').value||'未命名配置'),65,770);ctx.fillText('PLAYER  '+($('playerName').value||'未設定'),65,815);ctx.fillStyle='#91a0ad';ctx.font='14px Arial';ctx.fillText('ABRC · BEYBLADE COMBO BUILDER',800,845);const a=document.createElement('a');a.download='ABRC-combo.png';a.href=c.toDataURL('image/png');a.click();$('exportStatus').textContent='PNG 已產生。'}catch(e){$('exportStatus').textContent='圖片匯出失敗，可能是圖片來源限制；請重新選擇零件後再試。'}}
+function resetAll(){
+  selected={};
+  for(const k of Object.keys(paths)){
+    $(k+'Img').src='';$(k+'Name').textContent='尚未選擇';$('p'+cap(k)).src='';$('p'+cap(k)+'Name').textContent='—';
+  }
+  $('comboName').value='';$('playerName').value='';
+  $('pCombo').textContent='未命名配置';$('pPlayer').textContent='未設定';
+}
+async function downloadPNG(){
+  if(!Object.keys(selected).length){$('exportStatus').textContent='請至少選擇一個零件。';return}
+  try{
+    const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=1200;c.height=900;
+    ctx.fillStyle='#090f16';ctx.fillRect(0,0,1200,900);ctx.strokeStyle='#34495a';ctx.lineWidth=3;ctx.strokeRect(30,30,1140,840);
+    ctx.fillStyle='#43d9e8';ctx.font='bold 28px Arial';ctx.fillText('ABNORMAL BEYBLADE RESEARCH CENTER',65,85);
+    ctx.fillStyle='#fff';ctx.font='bold 64px Arial';ctx.fillText('ABRC',65,165);
+    ctx.fillStyle='#ff3b45';ctx.font='bold 22px Arial';ctx.fillText('COMBO SPECIFICATION / BEYBLADE X',65,210);
+    const kinds=['blade','ratchet','bit'],labels=['BLADE','RATCHET','BIT'];
+    for(let i=0;i<3;i++){
+      const x=65+i*370;ctx.strokeStyle='#34495a';ctx.strokeRect(x,270,330,390);
+      const item=selected[kinds[i]];
+      if(item){
+        const img=new Image();img.crossOrigin='anonymous';img.src=item.src;
+        await new Promise((res,rej)=>{img.onload=res;img.onerror=rej});
+        const scale=Math.min(290/img.width,290/img.height);
+        ctx.drawImage(img,x+(330-img.width*scale)/2,285+(300-img.height*scale)/2,img.width*scale,img.height*scale);
+        ctx.fillStyle='#fff';ctx.font='bold 18px Arial';ctx.textAlign='center';ctx.fillText(item.name.slice(0,27),x+165,635);
+      }
+      ctx.fillStyle='#43d9e8';ctx.font='bold 20px Arial';ctx.textAlign='center';ctx.fillText(labels[i],x+165,700);
+    }
+    ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font='bold 25px Arial';
+    ctx.fillText('COMBO  '+($('comboName').value||'未命名配置'),65,770);
+    ctx.fillText('PLAYER  '+($('playerName').value||'未設定'),65,815);
+    ctx.fillStyle='#91a0ad';ctx.font='14px Arial';ctx.fillText('ABRC · BEYBLADE COMBO BUILDER',800,845);
+    const a=document.createElement('a');a.download='ABRC-combo.png';a.href=c.toDataURL('image/png');a.click();
+    $('exportStatus').textContent='PNG 已產生。';
+  }catch(e){$('exportStatus').textContent='圖片匯出失敗，請重新選擇零件後再試。';}
+}
 loadAll();
 </script></body></html>
